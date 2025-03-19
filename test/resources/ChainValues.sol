@@ -27,7 +27,7 @@ contract ChainValues {
     string public constant sepolia = "sepolia";
     string public constant sonicTestnet = "sonicTestnet";
     string public constant sonicBlaze = "sonicBlaze";
-
+    string public constant hyperliquid = "hyperliquid";
     // Bridging constants.
     uint64 public constant ccipArbitrumChainSelector = 4949039107694359620;
     uint64 public constant ccipMainnetChainSelector = 5009297550715157269;
@@ -98,11 +98,100 @@ contract ChainValues {
         _addCornValues();
         _addSwellValues();
         _addSonicMainnetValues();
+        _addHyperliquidValues();
         // Add testnet values
         _addHoleskyValues();
         _addSepoliaValues();
         _addSonicTestnetValues();
         _addSonicBlazeValues();
+    }
+
+    function _addHyperliquidValues() private {
+        values[hyperliquid]["boringDeployerContract"] = 0x7F17aD4CE3680e5363599fa6B1a0019fd9Fa4f95.toBytes32();
+        values[hyperliquid]["deployerAddress"] = 0x7F17aD4CE3680e5363599fa6B1a0019fd9Fa4f95.toBytes32();
+        values[hyperliquid]["dev0Address"] = 0xDd00059904ddF45e30b4131345957f76F26b8f6c.toBytes32();
+        values[hyperliquid]["dev1Address"] = 0xDd00059904ddF45e30b4131345957f76F26b8f6c.toBytes32();
+        values[hyperliquid]["txBundlerAddress"] = 0x7F17aD4CE3680e5363599fa6B1a0019fd9Fa4f95.toBytes32(); 
+        values[hyperliquid]["delayedWithdraw"] = 0x75E3f26Ceff44258CE8cB451D7d2cC8966Ef3554.toBytes32();
+        values[hyperliquid]["onChainQueue"] = 0xC3EAb16f44539C6081a327543eb80e8870C1Dec4.toBytes32();
+        values[hyperliquid]["teller"] = 0xe8b75fB8208cC4d3054fE9793D9748fb3D34D450.toBytes32();
+        values[hyperliquid]["strategyManager"] = 0xDd00059904ddF45e30b4131345957f76F26b8f6c.toBytes32();
+        values[hyperliquid]["rawDataDecoderAndSanitizer"] = 0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0.toBytes32();
+
+        // Tellers
+        values[hyperliquid]["hypeBTCTeller"] = 0x6Ee3aaCcf9f2321E49063C4F8da775DdBd407268.toBytes32();
+
+        values[hyperliquid]["balancerVault"] = address(1).toBytes32();
+        values[hyperliquid]["vault"] = address(1).toBytes32();
+
+        // DeFi Ecosystem
+        values[hyperliquid]["HYPE"] = 0x7317BEb7CCeEd72EF0B346074cC8E7ab00000000.toBytes32();
+        values[hyperliquid]["WHYPE"] = 0x5555555555555555555555555555555555555555.toBytes32();
+        values[hyperliquid]["uniV3Router"] = 0xE592427A0AEce92De3Edee1F18E0157C05861564.toBytes32(); // pancakeswap
+        values[hyperliquid]["uniV2Router"] = 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D.toBytes32(); // pancakeswap
+
+        // ERC20s
+        values[hyperliquid]["USDC"] = 0xd9CBEC81df392A88AEff575E962d149d57F4d6bc.toBytes32();
+        values[hyperliquid]["WETH"] = 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.toBytes32();
+        values[hyperliquid]["WBTC"] = 0x90DEC465dFCEa455EDC2DF66b04591e147B59C8b.toBytes32();
+
+        // Datafeeds
+        values[hyperliquid]["HYPE_USD_FEED"] = 0xC3346631E0A9720582fB9CAbdBEA22BC2F57741b.toBytes32();
+
+        // Felix
+        values[hyperliquid]["collateralRegistry"] = 0xb582166C6243BaC8b2Dc0ad530275B1D54Aa4140.toBytes32();
+        values[hyperliquid]["feUSD"] = 0x6468D240A48EC1a86403Ac77fD47aA9bcB38b5ce.toBytes32();
+        values[hyperliquid]["hintHelpers"] = 0x7C927b1A9396e7b8e9eca4Cdc58a73a533eE3a65.toBytes32();
+        values[hyperliquid]["multiTroveGetter"] = 0xEA0BFCc6641F51Cb18c36B0ACCD29F5283A4d9DB.toBytes32();
+
+        values[hyperliquid]["WBTC_addressesRegistry"] = 0x20AE57c47d10DEaB473A2E13E7DbF2d01FC8FFBA.toBytes32();
+        values[hyperliquid]["WBTC_activePool"] = 0x94943cF983C4F04FD5A63cd27cbA8899A5bAD1cf.toBytes32();
+        values[hyperliquid]["WBTC_borrowerOperations"] = 0x7B4ed0DB4231D7763Ee257FFC1dA2770445bD8aC.toBytes32();
+        values[hyperliquid]["WBTC_collSurplusPool"] = 0x40e13a2B7ce245daD8ae57D05E05a9ADe2256212.toBytes32();
+        values[hyperliquid]["WBTC_defaultPool"] = 0x936a543244b39495Ab78984ebd53b54E145E416C.toBytes32();
+        values[hyperliquid]["WBTC_sortedTroves"] = 0x21e4dAfA03a84023061A216c1B985c51Dac48883.toBytes32();
+        values[hyperliquid]["WBTC_stabilityPool"] = 0x002b0A43F87CC09cCe1479F0AAc4d09D77014ACE.toBytes32();
+        values[hyperliquid]["WBTC_troveManager"] = 0xA0691EF05cac8545574cd62F769FE8787538b0E5.toBytes32();
+        values[hyperliquid]["WBTC_troveNFT"] = 0xEeAaB42dCeFcfA5F9bD8cBd6828BC380AB3f6bf4.toBytes32();
+        values[hyperliquid]["WBTC_metadataNFT"] = 0xc6E4A7b462fcc29ef059FC6e11FaE06E7F361909.toBytes32();
+        values[hyperliquid]["WBTC_priceFeed"] = 0xC43Cb7f038dCB8733dD5E488E2f959685Ca211aF.toBytes32();
+        values[hyperliquid]["WBTC_gasPool"] = 0x255d3614f49cA1aE8454379b08133c577f3e8d94.toBytes32();
+        values[hyperliquid]["WBTC_interestRouter"] = 0x25b7C5f43ee90D1cF48dc28f43AfC169956F3826.toBytes32();
+        values[hyperliquid]["WBTC_wethZapper"] = 0x9aD5B3173127519765B84768e60AD12293f31816.toBytes32();
+        values[hyperliquid]["WBTC_gasCompZapper"] = address(0).toBytes32();
+
+        values[hyperliquid]["HYPE_addressesRegistry"] = 0xe6e4933C2940e6FFc17f53Bce3D13ec8B2A2d37f.toBytes32();
+        values[hyperliquid]["HYPE_activePool"] = 0x1861eff22E0743ca542aE436FbAE9443DA13686f.toBytes32();
+        values[hyperliquid]["HYPE_borrowerOperations"] = 0x8D224cd109aC0F4E32051b8830A88E6E29864d4d.toBytes32();
+        values[hyperliquid]["HYPE_collSurplusPool"] = 0x93B47552b7D54cb6bA7Dd606e313F29FeedbbD88.toBytes32();
+        values[hyperliquid]["HYPE_defaultPool"] = 0xd0FA75F2d6B9687Ba3b4E771C7DEF918A7cAFc03.toBytes32();
+        values[hyperliquid]["HYPE_sortedTroves"] = 0x5E5E10000CEAF94922147038A0871aB3dcc8ef05.toBytes32();
+        values[hyperliquid]["HYPE_stabilityPool"] = 0x94A8248407e4e6dDdD959880dd1dfE621692d9A7.toBytes32();
+        values[hyperliquid]["HYPE_troveManager"] = 0x60A63b56cbeb22dc5532403F0F661eE3B9a29c42.toBytes32();
+        values[hyperliquid]["HYPE_troveNFT"] = 0x18f38ef1e9744A7a314F7BaEaDe0fd23E931cb40.toBytes32();
+        values[hyperliquid]["HYPE_metadataNFT"] = 0x778Fea8D7B300EBeEF59c55Cc131aC9fceFb8A8B.toBytes32();
+        values[hyperliquid]["HYPE_priceFeed"] = 0xbB5b35d4bBc5a0116A164E1293B1a91bfc992639.toBytes32();
+        values[hyperliquid]["HYPE_gasPool"] = 0xD29F770fD9C932e5C6929aE57BB55b2371C2c45a.toBytes32();
+        values[hyperliquid]["HYPE_interestRouter"] = 0xFC2D877bb9da6A5B03316ebF844a21dA9b0c5b84.toBytes32();
+        values[hyperliquid]["HYPE_wethZapper"] = address(0).toBytes32();
+        values[hyperliquid]["HYPE_gasCompZapper"] = 0xC3d6Cfb2aa0467486F2537Fb34893aC1d7D15739.toBytes32();
+
+        values[hyperliquid]["FUNDS_SAFE"] = 0xF06016D822943C42e3Cb7FC3a6A3B1889C1045f8.toBytes32();
+
+        values[hyperliquid]["governance"] = 0x636dEb767Cd7D0f15ca4aB8eA9a9b26E98B426AC.toBytes32();
+        values[hyperliquid]["curveUsdcFeUSDPool"] = 0xdA212dd27F531A9F888B7cdF31Ee3b5A4771793D.toBytes32();
+        values[hyperliquid]["curveUsdcFeUSDGauge"] = 0xA8bB51606dB8e81F0ac964f0855C20D9e474Ab63.toBytes32();
+        values[hyperliquid]["curveUsdcFeUSDInitiative"] = 0xa76434D58cCC9b8277180a691148A598Fd073035.toBytes32();
+        values[hyperliquid]["curvefeUSDFelixPool"] = 0x29A760138FA530d51a100171cB5CE4DDf506aF2E.toBytes32();
+        values[hyperliquid]["curvefeUSDFelixGauge"] = 0x3Ac4b6da715E7963BBcfb31dE39A1B139F426223.toBytes32();
+        values[hyperliquid]["curvefeUSDFelixInitiative"] = 0x4347d2D28A3428dDF1B7cfC7f097b2128a1A0059.toBytes32();
+        values[hyperliquid]["defiCollectiveInitiative"] = 0xDc6f869d2D34E4aee3E89A51f2Af6D54F0F7f690.toBytes32();
+        values[hyperliquid]["stakingV1"] = 0x4f9Fbb3f1E99B56e0Fe2892e623Ed36A76Fc605d.toBytes32();
+        
+        // Hyperliquid
+        values[hyperliquid]["hypeL1Write"] = 0x3333333333333333333333333333333333333333.toBytes32();
+        values[hyperliquid]["hypeL1Read"] = 0x0000000000000000000000000000000000000800.toBytes32();
+        values[hyperliquid]["hlp"] = 0xa15099a30BBf2e68942d6F4c43d70D04FAEab0A0.toBytes32();
     }
 
     function _addMainnetValues() private {

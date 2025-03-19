@@ -21,6 +21,280 @@ contract MerkleTreeHelper is CommonBase, ChainValues, Test {
     mapping(address => mapping(address => mapping(address => bool))) public ownerToTokenToSpenderToApprovalInTree;
     mapping(address => mapping(address => mapping(address => bool))) public ownerToOneInchSellTokenToBuyTokenToInTree;
 
+    // --- Felix and Hyperliquid ---
+
+    function _addFelixLeafs(ManageLeaf[] memory leafs) internal {
+        
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC"),
+            false,
+            "approve(address,uint256)",
+            new address[](1),
+            string.concat("Approve Strategy Manager to spend"),
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+        leafs[leafIndex].argumentAddresses[0] = getAddress(sourceChain, "WBTC_borrowerOperations");
+
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WHYPE"),
+            false,
+            "approve(address,uint256)",
+            new address[](1),
+            string.concat("Approve Strategy Manager to spend"),
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+        leafs[leafIndex].argumentAddresses[0] = getAddress(sourceChain, "WBTC_borrowerOperations");
+        
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "openTrove(address,uint256,uint256,uint256,uint256,uint256,uint256,uint256,address,address,address)",
+            new address[](4),
+            "openTrove",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+        leafs[leafIndex].argumentAddresses[0] = address(0x208EeF7B7D1AcEa7ED4964d3C5b0c194aDf17412);
+        leafs[leafIndex].argumentAddresses[1] = address(0x208EeF7B7D1AcEa7ED4964d3C5b0c194aDf17412);
+        leafs[leafIndex].argumentAddresses[2] = address(0x208EeF7B7D1AcEa7ED4964d3C5b0c194aDf17412);
+        leafs[leafIndex].argumentAddresses[3] = address(0x208EeF7B7D1AcEa7ED4964d3C5b0c194aDf17412);
+
+        // addColl leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "addColl(uint256,uint256)",
+            new address[](0),
+            "Call addColl",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // withdrawColl leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "withdrawColl(uint256,uint256)",
+            new address[](0),
+            "Call withdrawColl",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // withdrawBold leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "withdrawBold(uint256,uint256,uint256)",
+            new address[](0),
+            "Call withdrawBold",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // repayBold leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "repayBold(uint256,uint256)",
+            new address[](0),
+            "Call repayBold",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // closeTrove leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "closeTrove(uint256)",
+            new address[](0),
+            "Call closeTrove",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // adjustTrove leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "adjustTrove(uint256,uint256,bool,uint256,bool,uint256)",
+            new address[](0),
+            "Call adjustTrove",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // applyPendingDebt leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "applyPendingDebt(uint256,uint256,uint256)",
+            new address[](0),
+            "Call applyPendingDebt",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // claimCollateral leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "claimCollateral()",
+            new address[](0),
+            "Call claimCollateral",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // shutdown leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "WBTC_borrowerOperations"),
+            false,
+            "shutdown()",
+            new address[](0),
+            "Call shutdown",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+    }
+
+    function _addHyperliquidLeafs(ManageLeaf[] memory leafs) internal {
+
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "USDC"),
+            false,
+            "transfer(address,uint256)",
+            new address[](1),
+            string.concat("Approve HLP to spend"),
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+        leafs[leafIndex].argumentAddresses[0] = getAddress(sourceChain, "hlp");
+
+        // sendVaultTransfer leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "hypeL1Write"),
+            false,
+            "sendVaultTransfer(address,bool,uint64)",
+            new address[](1),
+            "Hyperliquid: vault transfer",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+        leafs[leafIndex].argumentAddresses[0] = getAddress(sourceChain, "hlp");
+
+        // sendTokenDelegate leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "hypeL1Write"),
+            false,
+            "sendTokenDelegate(address,uint64,bool)",
+            new address[](1),
+            "Hyperliquid: token delegate",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+        leafs[leafIndex].argumentAddresses[0] = getAddress(sourceChain, "hlp");
+
+        // sendSpot leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "hypeL1Write"),
+            false,
+            "sendSpot(address,uint64,uint64)",
+            new address[](1),
+            "Hyperliquid: spot send",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+        leafs[leafIndex].argumentAddresses[0] = getAddress(sourceChain, "hlp");
+
+        // sendIocOrder leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "hypeL1Write"),
+            false,
+            "sendIocOrder(uint16,bool,uint64,uint64)",
+            new address[](0),
+            "Hyperliquid: IOC order",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // sendCDeposit leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "hypeL1Write"),
+            false,
+            "sendCDeposit(uint64)",
+            new address[](0),
+            "Hyperliquid: CDeposit",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // sendCWithdrawal leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "hypeL1Write"),
+            false,
+            "sendCWithdrawal(uint64)",
+            new address[](0),
+            "Hyperliquid: CWithdrawal",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+
+        // sendUsdClassTransfer leaf
+        unchecked {
+            leafIndex++;
+        }
+        leafs[leafIndex] = ManageLeaf(
+            getAddress(sourceChain, "hypeL1Write"),
+            false,
+            "sendUsdClassTransfer(uint64,bool)",
+            new address[](0),
+            "Hyperliquid: USD Class Transfer",
+            address(0x831D9337Eb3926A3C1869145C967E3B9Ec4d24A0)
+        );
+    }
+
     function setSourceChainName(string memory _chain) internal {
         sourceChain = _chain;
     }
